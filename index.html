@@ -319,7 +319,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
     </section>
 
     <div class="metrics" role="list" aria-label="Measured results">
-      <div class="metric" role="listitem"><div class="n">43–72<small>ms</small></div><div class="l">per frame for real-time crowd analytics, down from 95–232 ms</div><div class="src">measured · RTX 3050 laptop</div></div>
+      <div class="metric" role="listitem"><div class="n">12–17<small>ms</small></div><div class="l">per detection pass in real-time crowd analytics, under half the time of v2.0</div><div class="src">measured · TensorRT · RTX 3050 laptop</div></div>
       <div class="metric" role="listitem"><div class="n">28</div><div class="l">defects found and fixed in a line-by-line audit of my own v1</div><div class="src">each one reproduced</div></div>
       <div class="metric" role="listitem"><div class="n">191k</div><div class="l">real fatal-crash records used to train a road-risk Transformer</div><div class="src">NHTSA FARS</div></div>
       <div class="metric" role="listitem"><div class="n">424</div><div class="l">automated tests behind a 141-route production API</div><div class="src">43 PostgreSQL tables</div></div>
@@ -519,7 +519,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
         </div>
         <dl class="spec">
           <dt>Role</dt><dd>Sole engineer: pipeline, tracking, API, audit</dd>
-          <dt>Stack</dt><dd>YOLOv8 (detect + pose), ByteTrack, PyTorch, OpenCV, ONNX, FastAPI</dd>
+          <dt>Stack</dt><dd>YOLOv8 (detect + pose), ByteTrack, PyTorch, TensorRT, ONNX, OpenCV, FastAPI</dd>
           <dt>Code</dt><dd><a href="https://github.com/YoussefKabbary/Crowd-Intelligence-System" target="_blank" rel="noopener">github.com/YoussefKabbary/Crowd-Intelligence-System ↗</a></dd>
         </dl>
       </div>
@@ -545,8 +545,8 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
           <h4>Results</h4>
           <div class="results">
             <table>
-              <tr><th>Latency per frame</th><td>43–72 ms<small>v1: 95–232 ms · RTX 3050 laptop</small></td></tr>
-              <tr><th>Throughput at 960×540, FP16</th><td>~20 detections / s</td></tr>
+              <tr><th>Detection pass</th><td>12.0–16.9 ms<small>v2.0: 25.5–35.1 ms · TensorRT, RTX 3050 laptop</small></td></tr>
+              <tr><th>Crowd mode, 960 px</th><td>+56 %<small>people found at a distance, still faster than v2.0 at 640 px</small></td></tr>
               <tr><th>First useful frame</th><td>0.6 s<small>v1: 10.4 s</small></td></tr>
               <tr><th>Defects documented and fixed</th><td>28<small>each with reproduction steps</small></td></tr>
             </table>
@@ -708,7 +708,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
         <article>
           <h3>Measure, then claim</h3>
           <p>A figure without named hardware or a held-out test set isn't a result. I publish speed as speed, and I say plainly when accuracy hasn't been measured yet.</p>
-          <code>43–72 ms/frame · RTX 3050 · 960×540 FP16</code>
+          <code>12–17 ms/detection pass · RTX 3050 · TensorRT FP16, 640 px</code>
         </article>
         <article>
           <h3>Audit my own work</h3>
@@ -740,7 +740,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
           <div class="sec-head"><div><span class="eyebrow">Toolkit</span><h2>Skills</h2></div></div>
           <dl class="skills">
             <div><dt>Computer vision &amp; deep learning</dt><dd><span>PyTorch</span><span>YOLOv8</span><span>OpenCV</span><span>Transformers</span><span>ByteTrack</span><span>scikit-learn</span><span>TensorFlow</span><span>Diffusion models</span><span>LoRA / PEFT</span></dd></div>
-            <div><dt>Deployment &amp; backend</dt><dd><span>FastAPI</span><span>PostgreSQL</span><span>ONNX</span><span>CUDA / FP16</span><span>REST APIs</span><span>Gradio</span><span>pytest</span></dd></div>
+            <div><dt>Deployment &amp; backend</dt><dd><span>FastAPI</span><span>PostgreSQL</span><span>ONNX</span><span>CUDA / FP16</span><span>TensorRT</span><span>REST APIs</span><span>Gradio</span><span>pytest</span></dd></div>
             <div><dt>Geospatial</dt><dd><span>OpenStreetMap</span><span>Sentinel-2</span><span>SRTM</span><span>Graph routing</span></dd></div>
             <div><dt>Embedded</dt><dd><span>Raspberry Pi</span><span>Arduino</span><span>ESP32</span><span>STM32</span></dd></div>
             <div><dt>Languages</dt><dd><span>Python</span><span>C++</span><span>SQL</span><span>JavaScript</span><span>Arabic · English</span></dd></div>
@@ -898,8 +898,8 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
 ["Education","التعليم"],["B.Sc. Artificial Intelligence Pharos University, 2025","بكالوريوس الذكاء الاصطناعي<br>جامعة فاروس، 2025"],
 ["Focus","التخصص"],["Real-time CV, tracking, applied ML, FastAPI","رؤية حاسوبية لحظية، تتبّع،<br>تعلّم آلي تطبيقي، FastAPI"],
 ["What my crowd analytics system does: detect people, keep a persistent ID per person, and count crossings by direction. (Illustration.)","ما يفعله نظام تحليل الحشود: يكتشف الأشخاص، ويحتفظ بمعرّف ثابت لكل شخص، ويعدّ مرات العبور حسب الاتجاه. (رسم توضيحي)"],
-["per frame for real-time crowd analytics, down from 95–232 ms","لكل إطار في تحليل الحشود اللحظي، بعد أن كانت 95–232 ms"],
-["measured · RTX 3050 laptop","مقاس · لابتوب RTX 3050"],
+["per detection pass in real-time crowd analytics, under half the time of v2.0","لكل تمريرة اكتشاف في تحليل الحشود اللحظي، أقل من نصف زمن v2.0"],
+["measured · TensorRT · RTX 3050 laptop","مقاس · TensorRT · لابتوب RTX 3050"],
 ["defects found and fixed in a line-by-line audit of my own v1","عيباً اكتشفتها وأصلحتها في مراجعة سطراً بسطر لنسختي الأولى"],
 ["each one reproduced","كل عيب أُعيد إنتاجه وتوثيقه"],
 ["real fatal-crash records used to train a road-risk Transformer","سجل حقيقي لحوادث مميتة لتدريب نموذج Transformer لتقييم خطورة الطرق"],
@@ -973,8 +973,8 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
 ["Operational outputs: per-zone peak and average occupancy, anomaly detection (density surges, running, rapid evacuation) with saved clips, 5 s–5 min occupancy forecasts, and a PDF/CSV session report.","<b>مخرجات تشغيلية:</b> ذروة ومتوسط الإشغال لكل منطقة، وكشف الأحداث غير الطبيعية (ارتفاع الكثافة، والجري، والإخلاء السريع) مع حفظ المقاطع، وتوقعات إشغال من 5 ثوانٍ إلى 5 دقائق، وتقرير جلسة PDF/CSV."],
 ["The audit: 28 documented defects, several of them silent. Sliced inference threw away every track ID, which quietly disabled door counting. The panic detector was fed a constant image, so it could never fire.","<b>المراجعة:</b> 28 عيباً موثقاً، بعضها كان صامتاً. الاستدلال المقسّم كان يحذف كل معرّفات التتبّع فتعطّل عدّ الأبواب دون أن يظهر خطأ، وكاشف الذعر كان يستقبل صورة ثابتة فلم يكن ممكناً أن يعمل أبداً."],
 ["v3 watchlist layer: face, re-ID and gait matching that first checks whether the camera's pixels can support each method. It won't ship until its false-accept rate is measured.","<b>طبقة قائمة المراقبة في v3:</b> مطابقة بالوجه وإعادة التعرّف وطريقة المشي، تتحقق أولاً إن كانت دقة الكاميرا تسمح بكل طريقة. لن تُطلق قبل قياس معدل القبول الخاطئ."],
-["Latency per frame","زمن المعالجة لكل إطار"],["43–72 ms v1: 95–232 ms · RTX 3050 laptop","43–72 ms<small>v1: 95–232 ms · لابتوب RTX 3050</small>"],
-["Throughput at 960×540, FP16","المعدل عند 960×540، FP16"],["~20 detections / s","~20 اكتشافاً / ث"],
+["Detection pass","زمن تمريرة الاكتشاف"],["12.0–16.9 ms v2.0: 25.5–35.1 ms · TensorRT, RTX 3050 laptop","12.0–16.9 ms<small>v2.0: 25.5–35.1 ms · TensorRT، لابتوب RTX 3050</small>"],
+["Crowd mode, 960 px","وضع الزحام، 960 px"],["+56 % people found at a distance, still faster than v2.0 at 640 px","+56 %<small>أشخاص أكثر على مسافة، وأسرع من v2.0 عند 640 px</small>"],
 ["First useful frame","أول إطار مفيد"],["0.6 s v1: 10.4 s","0.6 ث<small>v1: 10.4 ث</small>"],
 ["Defects documented and fixed","عيوب موثقة ومُصلحة"],["28 each with reproduction steps","28<small>كل عيب بخطوات إعادة إنتاجه</small>"],
 ["All published figures are speed figures. Accuracy against hand-counted footage is next, and the harness for it is already built.","كل الأرقام المنشورة أرقام سرعة. الخطوة التالية قياس الدقة مقابل فيديو معدود يدوياً، وأداة القياس جاهزة بالفعل."],
