@@ -142,7 +142,8 @@ img{display:block}
 
 .shot{margin-top:32px;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);cursor:zoom-in;padding:0;display:block;width:100%}
 .shot img{width:100%;height:auto}
-.shot-video{cursor:auto;aspect-ratio:4/5;max-height:640px;width:auto;margin-inline:auto;background:#0c0e11}
+.shot-video{cursor:auto;aspect-ratio:4/5;max-height:640px;width:auto;max-width:100%;margin-inline:auto;background:#0c0e11}
+.shot-film{cursor:auto;aspect-ratio:16/9;height:auto;background:#0c0e11}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .gallery.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gallery figure{margin:0;display:flex;flex-direction:column;gap:8px}
@@ -232,6 +233,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
 :root[lang="ar"]{
   --display:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
   --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Sans Arabic","Segoe UI",Tahoma,monospace;
 }
 :root[lang="ar"] *{letter-spacing:0!important}
 :root[lang="ar"] .eyebrow,:root[lang="ar"] .chip,:root[lang="ar"] .case-body h4,:root[lang="ar"] .facts dt,:root[lang="ar"] .spec dt,:root[lang="ar"] .skills dt,:root[lang="ar"] .channel .k,:root[lang="ar"] .when{font-family:var(--body);text-transform:none;font-size:13px}
@@ -322,7 +324,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
       <div class="metric" role="listitem"><div class="n">12–17<small>ms</small></div><div class="l">per detection pass in real-time crowd analytics, under half the time of v2.0</div><div class="src">measured · TensorRT · RTX 3050 laptop</div></div>
       <div class="metric" role="listitem"><div class="n">28</div><div class="l">defects found and fixed in a line-by-line audit of my own v1</div><div class="src">each one reproduced</div></div>
       <div class="metric" role="listitem"><div class="n">191k</div><div class="l">real fatal-crash records used to train a road-risk Transformer</div><div class="src">NHTSA FARS</div></div>
-      <div class="metric" role="listitem"><div class="n">424</div><div class="l">automated tests behind a 141-route production API</div><div class="src">43 PostgreSQL tables</div></div>
+      <div class="metric" role="listitem"><div class="n">431</div><div class="l">automated tests behind a 141-route production API</div><div class="src">43 PostgreSQL tables</div></div>
     </div>
 
     <!-- WORK INDEX -->
@@ -334,17 +336,17 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
       <div class="index">
         <a class="tile wide" href="#ops">
           <div class="thumb"><img src="img/ops-site-cost.png" alt="" loading="lazy"></div>
-          <div class="body"><span class="eyebrow">Flagship · full-stack · client project</span><h3>MGICO ERP System</h3><p>An ERP that MGICO, a piling contractor, commissioned from me: site records, estimating, planning, HR and finance. 141 API routes, 43 tables, 424 tests, Arabic RTL.</p><span class="meta">FastAPI · PostgreSQL</span></div>
+          <div class="body"><span class="eyebrow">Flagship · full-stack · client project</span><h3>MGICO ERP System</h3><p>An ERP that MGICO, a piling contractor, commissioned from me: site records, estimating, planning, HR and finance. 141 API routes, 43 tables, 431 tests, Arabic RTL.</p><span class="meta">FastAPI · PostgreSQL</span></div>
         </a>
         <a class="tile wide" href="#saferoute">
           <div class="thumb"><img src="img/saferoute-map.png" alt="" loading="lazy"></div>
           <div class="body"><span class="eyebrow">Road safety AI</span><h3>SafeRoute AI</h3><p>A map of Egypt that measures every curve on the way and talks you through it in Egyptian Arabic.</p><span class="meta">PyTorch · Transformers · YOLOv8 · Sentinel-2</span></div>
         </a>
-        <a class="tile" href="#crowd">
-          <div class="thumb"><img src="img/cm-tracking.jpg" alt="" loading="lazy"></div>
-          <div class="body"><span class="eyebrow">Real-time computer vision</span><h3>Crowd Master</h3><p>People counting, doorway entry/exit and zone occupancy for CCTV and RTSP cameras, rebuilt after a full audit.</p><span class="meta">YOLOv8 · ByteTrack · OpenCV · FastAPI</span></div>
+        <a class="tile wide" href="#crowd">
+          <div class="thumb"><img src="img/cm3-alarm.jpg" alt="" loading="lazy"></div>
+          <div class="body"><span class="eyebrow">Security analytics · new</span><h3>Crowd Master v3</h3><p>Give it one photo: it finds that person in a crowded street, live, and looks for them at the next camera. A person confirms every alert.</p><span class="meta">YOLOv8 · ArcFace · TensorRT · FastAPI</span></div>
         </a>
-        <a class="tile" href="#aquarium">
+        <a class="tile wide" href="#aquarium">
           <div class="thumb"><img src="img/apps-side-by-side.png" alt="" loading="lazy"></div>
           <div class="body"><span class="eyebrow">Embedded + desktop</span><h3>Smart Aquarium</h3><p>Arduino firmware and two desktop apps over USB and Bluetooth.</p><span class="meta">Arduino · Python · Tkinter</span></div>
         </a>
@@ -402,7 +404,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
               <tr><th>API routes</th><td>141</td></tr>
               <tr><th>PostgreSQL tables</th><td>43</td></tr>
               <tr><th>Schema migrations</th><td>28</td></tr>
-              <tr><th>Automated tests</th><td>424</td></tr>
+              <tr><th>Automated tests</th><td>431</td></tr>
             </table>
           </div>
         </div>
@@ -508,12 +510,77 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
       </div>
     </article>
 
-    <!-- CROWD MASTER -->
+    <!-- CROWD MASTER v3 -->
     <article class="case" id="crowd">
       <div class="case-head">
         <div>
-          <div class="chips"><span class="chip">Real-time computer vision</span><span class="chip amber">v3 in progress</span></div>
-          <h3>Crowd Master</h3>
+          <div class="chips"><span class="chip">Security analytics · CCTV</span><span class="chip amber">New · finished, open source</span></div>
+          <h3>Crowd Master v3</h3>
+          <p class="summary">Give it one photo. It finds that person in a crowded street while the camera is still running, raises the alarm, then looks for them at the next camera. Eight new features on top of v2's counting and gates, live on one laptop GPU. It never decides: a person confirms every alert.</p>
+        </div>
+        <dl class="spec">
+          <dt>Role</dt><dd>Sole engineer: matching, tracking, evaluation, tests</dd>
+          <dt>Stack</dt><dd>YOLOv8 (detect + pose), ByteTrack, ArcFace, person re-ID, PyTorch, TensorRT, OpenCV, FastAPI</dd>
+          <dt>Code</dt><dd><a href="https://github.com/YoussefKabbary/Crowd-Master-v3" target="_blank" rel="noopener">github.com/YoussefKabbary/Crowd-Master-v3 ↗</a></dd>
+        </dl>
+      </div>
+
+      <video class="shot shot-film" controls playsinline preload="none" poster="img/cm3-film.jpg" aria-label="94-second film with sound: the eight new features of Crowd Master v3 on real footage">
+        <source src="img/crowd-master-v3.mp4" type="video/mp4">
+      </video>
+      <p class="shot-cap">94 seconds, all eight new features, with sound. <a href="https://github.com/YoussefKabbary/Crowd-Master-v3/releases/tag/v3.0.0" target="_blank" rel="noopener">Full quality and the unedited recordings ↗</a></p>
+      <div class="gallery">
+        <figure><button type="button" data-full="img/cm3-alarm.jpg" data-cap="Watchlist alarm: the candidate in red, the live picture beside the reference, and how far the match stands above a stranger's. It stays a candidate until an operator answers."><img src="img/cm3-alarm.jpg" alt="Watchlist alarm on a crowded street, one person in red and everybody else in green" loading="lazy"></button><figcaption>Watchlist alarm: a candidate, never a verdict</figcaption></figure>
+        <figure><button type="button" data-full="img/cm3-search.jpg" data-cap="Search by photo: one picture in, everybody in the recording out, ranked by resemblance, with the times they were seen."><img src="img/cm3-search.jpg" alt="Search results ranked by resemblance, the first four marked as the same person" loading="lazy"></button><figcaption>Search by photo: ranked, with the times</figcaption></figure>
+        <figure><button type="button" data-full="img/cm3-handover.jpg" data-cap="Camera hand-over: somebody flagged at one camera is looked for at the next ones. The best look-alike goes on a card, and an operator says yes or no."><img src="img/cm3-handover.jpg" alt="Hand-over card with two pictures side by side, heads pixelated" loading="lazy"></button><figcaption>Camera to camera: an operator answers</figcaption></figure>
+      </div>
+      <div class="gallery">
+        <figure><button type="button" data-full="img/cm3-runner.jpg" data-cap="The same runners at live speed. Left: the stock tracker, with boxes a step behind. Right: mine, told which frames it skipped, with the picture held about 0.35 s so the box lands on the runner."><img src="img/cm3-runner.jpg" alt="Two halves of a marathon picture, the box behind the runner on the left and on the runner on the right" loading="lazy"></button><figcaption>Fast runners: the stock tracker and mine</figcaption></figure>
+        <figure><button type="button" data-full="img/cm3-restricted.jpg" data-cap="Restricted area: drawn on the picture, with hours. What counts is where the feet are, and stepping in is a flag for review, never a siren."><img src="img/cm3-restricted.jpg" alt="A person stepping into an area marked in red on the floor" loading="lazy"></button><figcaption>Restricted areas, drawn on the picture</figcaption></figure>
+        <figure><button type="button" data-full="img/cm3-bag.jpg" data-cap="Things left behind: a bag nobody has been by for a while is flagged for review, after 6 seconds in this demo and 30 by default."><img src="img/cm3-bag.jpg" alt="A bag on the floor of a waiting room, marked for review" loading="lazy"></button><figcaption>A bag nobody came back for</figcaption></figure>
+      </div>
+      <p class="shot-cap">The person searched for is a passer-by standing in, and the areas are drawn for the demo. Footage: University of Edinburgh LTW (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>) and IgorCalzone1, Berlin Marathon 2022 (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), via Wikimedia Commons; Intel IoT DevKit (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); MEVA, Kitware Inc. and IARPA (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), actors, heads hidden here. The film and these pictures are <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+
+      <div class="case-body">
+        <div>
+          <h4>What I built</h4>
+          <ul class="points">
+            <li><b>Finding one person, live:</b> by face from 30 px between the eyes, then by body and clothing when the camera cannot see a face. Whoever looks most like the list is compared first, and below its limits the system declines instead of guessing.</li>
+            <li><b>From camera to camera:</b> somebody flagged at one camera is looked for at the next ones. The best look-alike goes on a card, and only an operator's answer makes it the same person.</li>
+            <li><b>Flags, not predictions:</b> running, falls, loitering, closed areas and things left behind go to a review queue. Nobody gets a score, and nothing acts on its own.</li>
+            <li><b>A tracker that survives live speed:</b> I taught ByteTrack about the frames it skips. At 7 frames a second, runners caught rose from 0 to 5 of 12 and falls from 1 to 5 of 8, with no false running or fall flag in 42 minutes.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <div class="results">
+            <table>
+              <tr><th>Faces, 30 px or more between the eyes</th><td>2,600 of 2,600<small>matched to the right person · ChokePoint</small></td></tr>
+              <tr><th>Strangers accepted</th><td>0 of 81,792<small>comparisons between different people</small></td></tr>
+              <tr><th>Right person at the next camera</th><td>78–85 %<small>people 70–390 px tall · 59 % at 54 px</small></td></tr>
+              <tr><th>Things left behind</th><td>13 of 16<small>caught on ABODA and CAVIAR footage</small></td></tr>
+              <tr><th>Detection per frame</th><td>38.0 → 19.6 ms<small>TensorRT FP16 · RTX 3050 laptop</small></td></tr>
+              <tr><th>The whole app, live</th><td>5–24 frames/s<small>one 4 GB laptop GPU: the floor, not the ceiling</small></td></tr>
+            </table>
+          </div>
+          <div class="limits">
+            <h4>Known limits &amp; next step</h4>
+            <ul>
+              <li>Measured on public footage, not yet on any site's own camera. Every site needs its own check first.</li>
+              <li>In the street it matches body and clothing, and about one in seven people it raises is the wrong one. That is why a person confirms each alert.</li>
+              <li>A packed waiting room can still fool the left-bag rule.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CROWD MASTER v2 -->
+    <article class="case" id="crowd-v2">
+      <div class="case-head">
+        <div>
+          <div class="chips"><span class="chip">Real-time computer vision</span></div>
+          <h3>Crowd Master v2</h3>
           <p class="summary">Real-time crowd analytics for CCTV, webcams, RTSP cameras and phones: people counting, doorway entry/exit, zone occupancy, heatmaps and anomaly clips. v2 is my rebuild of v1 after I audited it line by line.</p>
         </div>
         <dl class="spec">
@@ -537,7 +604,6 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
             <li><b>Counting that survives occlusion:</b> YOLOv8 body detections fused with pose-derived head points, tracked with ByteTrack in a multi-threaded pipeline.</li>
             <li><b>Operational outputs:</b> per-zone peak and average occupancy, anomaly detection (density surges, running, rapid evacuation) with saved clips, 5 s–5 min occupancy forecasts, and a PDF/CSV session report.</li>
             <li><b>The audit:</b> 28 documented defects, several of them silent. Sliced inference threw away every track ID, which quietly disabled door counting. The panic detector was fed a constant image, so it could never fire.</li>
-            <li><b>v3 watchlist layer:</b> face, re-ID and gait matching that first checks whether the camera's pixels can support each method. It won't ship until its false-accept rate is measured.</li>
           </ul>
         </div>
         <div>
@@ -649,7 +715,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
             <table>
               <tr><th>Pages</th><td>6<small>car · Otto · voice · LED · RGB · terminal</small></td></tr>
               <tr><th>Arduino sketches</th><td>5<small>compile with no warnings on Uno and Nano</small></td></tr>
-              <tr><th>Automated checks</th><td>111<small>against a fake serial port</small></td></tr>
+              <tr><th>Automated checks</th><td>116<small>against a fake serial port</small></td></tr>
               <tr><th>Voice test</th><td>95–99%<small>confidence on synthesized speech</small></td></tr>
             </table>
           </div>
@@ -906,11 +972,10 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
 ["Computer vision, geospatial ML, production backends and embedded hardware. Every figure names what it was measured on.","رؤية حاسوبية، وتعلّم آلي على بيانات جغرافية، وأنظمة Backend إنتاجية، وعتاد مدمج. كل رقم مذكور معه ما قيس عليه."],
 ["Flagship · full-stack · client project","المشروع الرئيسي · Full-stack · مشروع لعميل"],
 ["MGICO ERP System","نظام ERP لشركة MGICO"],
-["An ERP that MGICO, a piling contractor, commissioned from me: site records, estimating, planning, HR and finance. 141 API routes, 43 tables, 424 tests, Arabic RTL.","نظام ERP طلبته مني شركة MGICO للخوازيق: سجلات المواقع، والتسعير، والتخطيط، والموارد البشرية، والمالية. 141 مسار API، و43 جدول، و424 اختبار، وواجهة عربية."],
+["An ERP that MGICO, a piling contractor, commissioned from me: site records, estimating, planning, HR and finance. 141 API routes, 43 tables, 431 tests, Arabic RTL.","نظام ERP طلبته مني شركة MGICO للخوازيق: سجلات المواقع، والتسعير، والتخطيط، والموارد البشرية، والمالية. 141 مسار API، و43 جدول، و431 اختبار، وواجهة عربية."],
 ["Road safety AI","ذكاء اصطناعي للسلامة على الطرق"],
 ["Scores road danger from four independent signals and turns it into action for authorities, routing and drivers.","يقيّم خطورة الطرق من أربع إشارات مستقلة ويحوّلها إلى إجراءات لجهات الطرق والتوجيه والسائقين."],
 ["Real-time computer vision","رؤية حاسوبية لحظية"],
-["People counting, doorway entry/exit and zone occupancy for CCTV and RTSP cameras, rebuilt after a full audit.","عدّ الأشخاص، والدخول والخروج من الأبواب، وإشغال المناطق لكاميرات المراقبة و RTSP، أُعيد بناؤه بعد مراجعة كاملة."],
 ["Embedded + desktop","أنظمة مدمجة + تطبيقات سطح المكتب"],["Smart Aquarium","الحوض الذكي"],
 ["Arduino firmware and two desktop apps over USB and Bluetooth.","برنامج Arduino وتطبيقان لسطح المكتب عبر USB و Bluetooth."],
 ["Graduation project · Excellent","مشروع التخرج · امتياز"],
@@ -962,14 +1027,51 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
 ["Known limits & next step","حدود معروفة والخطوة التالية"],
 ["The risk model is trained on US crash data. Crash reports and drafting from Egyptian news are built to check it locally; the verdict stays \"insufficient\" until 30 reviewed Egyptian crashes exist.","نموذج الخطورة مدرّب على بيانات حوادث أمريكية. بلاغات الحوادث واستخراجها من الأخبار المصرية جاهزة للتحقق منه محلياً، والحكم يبقى «غير كافٍ» حتى تتوفر 30 حادثة مصرية مراجَعة."],
 ["The pavement detector is at mAP50 0.136 and needs retraining on Egyptian imagery.","كاشف عيوب الرصف عند mAP50 0.136 ويحتاج إعادة تدريب على صور مصرية."],
-["v3 in progress","v3 قيد التطوير"],
+["Security analytics · new","تحليلات أمنية · جديد"],
+["Give it one photo: it finds that person in a crowded street, live, and looks for them at the next camera. A person confirms every alert.","أعطه صورة واحدة: يجد صاحبها في شارع مزدحم أثناء البث، ويبحث عنه عند الكاميرا التالية. وكل تنبيه يؤكده إنسان."],
+["Security analytics · CCTV","تحليلات أمنية · كاميرات المراقبة"],
+["New · finished, open source","جديد · مكتمل ومفتوح المصدر"],
+["Give it one photo. It finds that person in a crowded street while the camera is still running, raises the alarm, then looks for them at the next camera. Eight new features on top of v2's counting and gates, live on one laptop GPU. It never decides: a person confirms every alert.","أعطه صورة واحدة. يجد صاحبها في شارع مزدحم والكاميرا ما زالت تعمل، ويطلق الإنذار، ثم يبحث عنه عند الكاميرا التالية. ثماني مزايا جديدة فوق العدّ والبوابات في v2، تعمل لحظياً على كارت شاشة لابتوب واحد. ولا يقرر أبداً: كل تنبيه يؤكده إنسان."],
+["Sole engineer: matching, tracking, evaluation, tests","المهندس الوحيد: المطابقة، والتتبّع، والقياس، والاختبارات"],
+["94 seconds, all eight new features, with sound. Full quality and the unedited recordings ↗","94 ثانية، المزايا الثماني الجديدة كلها، بالصوت. <a href=\"https://github.com/YoussefKabbary/Crowd-Master-v3/releases/tag/v3.0.0\" target=\"_blank\" rel=\"noopener\">بأعلى جودة، مع التسجيلات دون مونتاج ↗</a>"],
+["Watchlist alarm: the candidate in red, the live picture beside the reference, and how far the match stands above a stranger's. It stays a candidate until an operator answers.","إنذار قائمة المراقبة: المرشَّح بالأحمر، وصورته الحية بجوار الصورة المرجعية، ومدى تفوّق التطابق على تطابق شخص غريب. ويبقى مرشَّحاً حتى يجيب المشغّل."],
+["Watchlist alarm: a candidate, never a verdict","إنذار قائمة المراقبة: مرشَّح، لا حكم"],
+["Search by photo: one picture in, everybody in the recording out, ranked by resemblance, with the times they were seen.","البحث بالصورة: صورة واحدة تدخل، فيخرج كل من ظهر في التسجيل مرتباً حسب الشبه، مع أوقات ظهوره."],
+["Search by photo: ranked, with the times","البحث بالصورة: ترتيب حسب الشبه، مع الأوقات"],
+["Camera hand-over: somebody flagged at one camera is looked for at the next ones. The best look-alike goes on a card, and an operator says yes or no.","التسليم بين الكاميرات: من رُفع تنبيه بشأنه عند كاميرا يُبحث عنه عند الكاميرات التالية. يظهر أقرب شبيه على بطاقة، ويجيب المشغّل بنعم أو لا."],
+["Camera to camera: an operator answers","من كاميرا إلى كاميرا: والجواب للمشغّل"],
+["The same runners at live speed. Left: the stock tracker, with boxes a step behind. Right: mine, told which frames it skipped, with the picture held about 0.35 s so the box lands on the runner.","العدّاؤون أنفسهم بسرعة التشغيل اللحظي. يساراً: المتتبّع الأصلي، والمربعات متأخرة خطوة. يميناً: نسختي، تعرف الإطارات التي تخطّتها، وتؤخَّر الصورة نحو 0.35 ثانية ليقع المربع على العدّاء."],
+["Fast runners: the stock tracker and mine","عدّاؤون سريعون: المتتبّع الأصلي ونسختي"],
+["Restricted area: drawn on the picture, with hours. What counts is where the feet are, and stepping in is a flag for review, never a siren.","منطقة ممنوعة تُرسم على الصورة ولها مواعيد. المعيار هو موضع القدمين، والدخول إليها تنبيه للمراجعة، لا صافرة إنذار."],
+["Restricted areas, drawn on the picture","مناطق ممنوعة تُرسم على الصورة"],
+["Things left behind: a bag nobody has been by for a while is flagged for review, after 6 seconds in this demo and 30 by default.","الأشياء المتروكة: حقيبة لم يقترب منها أحد منذ فترة تُرفع للمراجعة، بعد 6 ثوانٍ في هذا العرض و30 افتراضياً."],
+["A bag nobody came back for","حقيبة لم يعد إليها أحد"],
+["The person searched for is a passer-by standing in, and the areas are drawn for the demo. Footage: University of Edinburgh LTW (CC BY-SA 3.0) and IgorCalzone1, Berlin Marathon 2022 (CC BY-SA 4.0), via Wikimedia Commons; Intel IoT DevKit (CC BY 4.0); MEVA, Kitware Inc. and IARPA (CC BY 4.0), actors, heads hidden here. The film and these pictures are CC BY-SA 4.0.","الشخص الذي يُبحث عنه أحد المارة ويقوم بالدور فقط، والمناطق مرسومة للعرض. المصادر: University of Edinburgh LTW (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>) و IgorCalzone1، ماراثون برلين 2022 (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>)، عبر Wikimedia Commons؛ و Intel IoT DevKit (<a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>)؛ و MEVA من Kitware Inc.‎ و IARPA (<a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>)، ممثلون، ورؤوسهم مخفية هنا. الفيلم وهذه الصور بترخيص <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>."],
+["Finding one person, live: by face from 30 px between the eyes, then by body and clothing when the camera cannot see a face. Whoever looks most like the list is compared first, and below its limits the system declines instead of guessing.","<b>العثور على شخص واحد لحظياً:</b> بالوجه من 30 بكسل بين العينين، ثم بالجسم والملابس حين لا ترى الكاميرا الوجه. يُقارَن الأشبه بالقائمة أولاً، وتحت حدوده يمتنع النظام بدلاً من أن يخمّن."],
+["From camera to camera: somebody flagged at one camera is looked for at the next ones. The best look-alike goes on a card, and only an operator's answer makes it the same person.","<b>من كاميرا إلى كاميرا:</b> من رُفع تنبيه بشأنه عند كاميرا يُبحث عنه عند الكاميرات التالية. يظهر أقرب شبيه على بطاقة، ولا يصبح الشخص نفسه إلا بجواب المشغّل."],
+["Flags, not predictions: running, falls, loitering, closed areas and things left behind go to a review queue. Nobody gets a score, and nothing acts on its own.","<b>تنبيهات، لا تنبؤات:</b> الجري، والسقوط، والوقوف الطويل، والمناطق الممنوعة، والأشياء المتروكة تذهب إلى قائمة مراجعة. لا أحد يحصل على درجة، ولا شيء يتصرف من تلقاء نفسه."],
+["A tracker that survives live speed: I taught ByteTrack about the frames it skips. At 7 frames a second, runners caught rose from 0 to 5 of 12 and falls from 1 to 5 of 8, with no false running or fall flag in 42 minutes.","<b>متتبّع يصمد بسرعة التشغيل اللحظي:</b> علّمت ByteTrack أن يحسب الإطارات التي يتخطاها. عند 7 إطارات في الثانية ارتفع رصد العدّائين من 0 إلى 5 من 12، والسقوط من 1 إلى 5 من 8، دون أي تنبيه خاطئ بجري أو سقوط في 42 دقيقة."],
+["Faces, 30 px or more between the eyes","وجوه، 30 بكسل فأكثر بين العينين"],
+["2,600 of 2,600 matched to the right person · ChokePoint","2,600 من 2,600<small>طوبقت بالشخص الصحيح · ChokePoint</small>"],
+["Strangers accepted","غرباء قُبلوا خطأً"],
+["0 of 81,792 comparisons between different people","0 من 81,792<small>مقارنة بين أشخاص مختلفين</small>"],
+["Right person at the next camera","الشخص الصحيح عند الكاميرا التالية"],
+["78–85 % people 70–390 px tall · 59 % at 54 px","من 78 إلى 85 %<small>لأشخاص بطول 70 إلى 390 بكسل · 59 % عند 54 بكسل</small>"],
+["Things left behind","الأشياء المتروكة"],
+["13 of 16 caught on ABODA and CAVIAR footage","13 من 16<small>رُصدت في تسجيلات ABODA و CAVIAR</small>"],
+["Detection per frame","زمن الاكتشاف لكل إطار"],
+["38.0 → 19.6 ms TensorRT FP16 · RTX 3050 laptop","من 38.0 إلى 19.6 ms<small>TensorRT FP16 · لابتوب RTX 3050</small>"],
+["The whole app, live","التطبيق كاملاً، لحظياً"],
+["5–24 frames/s one 4 GB laptop GPU: the floor, not the ceiling","من 5 إلى 24 إطاراً في الثانية<small>على كارت شاشة لابتوب 4 GB: هذا الحد الأدنى، لا الأقصى</small>"],
+["Measured on public footage, not yet on any site's own camera. Every site needs its own check first.","القياسات على تسجيلات عامة، وليست بعد على كاميرات أي موقع. كل موقع يحتاج إلى قياس خاص به أولاً."],
+["In the street it matches body and clothing, and about one in seven people it raises is the wrong one. That is why a person confirms each alert.","في الشارع يطابق الجسم والملابس، ونحو واحد من كل سبعة يرفعهم ليس الشخص المطلوب. ولهذا يؤكد إنسان كل تنبيه."],
+["A packed waiting room can still fool the left-bag rule.","غرفة انتظار مزدحمة ما زالت قادرة على خداع رصد الحقائب المتروكة."],
 ["Real-time crowd analytics for CCTV, webcams, RTSP cameras and phones: people counting, doorway entry/exit, zone occupancy, heatmaps and anomaly clips. v2 is my rebuild of v1 after I audited it line by line.","تحليل حشود لحظي لكاميرات المراقبة والويب كام و RTSP والموبايل: عدّ الأشخاص، والدخول والخروج من الأبواب، وإشغال المناطق، وخرائط حرارية، ومقاطع للأحداث غير الطبيعية. النسخة الثانية هي إعادة بنائي للأولى بعد مراجعتها سطراً بسطر."],
 ["Sole engineer: pipeline, tracking, API, audit","المهندس الوحيد: خط المعالجة، والتتبّع، والـ API، والمراجعة"],
 ["Persistent IDs, head points, live panel","معرّفات ثابتة، ونقاط الرأس، ولوحة مباشرة"],["Direction-aware gate counting","عدّ البوابات حسب الاتجاه"],["v1 vs v2 settings, same frames","إعدادات v1 مقابل v2 على نفس الإطارات"],
 ["Counting that survives occlusion: YOLOv8 body detections fused with pose-derived head points, tracked with ByteTrack in a multi-threaded pipeline.","<b>عدّ يتحمّل الحجب:</b> اكتشاف الأجسام بـ YOLOv8 مدموج مع نقاط الرأس من نموذج الـ Pose، وتتبّع بـ ByteTrack في خط معالجة متعدد الـ Threads."],
 ["Operational outputs: per-zone peak and average occupancy, anomaly detection (density surges, running, rapid evacuation) with saved clips, 5 s–5 min occupancy forecasts, and a PDF/CSV session report.","<b>مخرجات تشغيلية:</b> ذروة ومتوسط الإشغال لكل منطقة، وكشف الأحداث غير الطبيعية (ارتفاع الكثافة، والجري، والإخلاء السريع) مع حفظ المقاطع، وتوقعات إشغال من 5 ثوانٍ إلى 5 دقائق، وتقرير جلسة PDF/CSV."],
 ["The audit: 28 documented defects, several of them silent. Sliced inference threw away every track ID, which quietly disabled door counting. The panic detector was fed a constant image, so it could never fire.","<b>المراجعة:</b> 28 عيباً موثقاً، بعضها كان صامتاً. الاستدلال المقسّم كان يحذف كل معرّفات التتبّع فتعطّل عدّ الأبواب دون أن يظهر خطأ، وكاشف الذعر كان يستقبل صورة ثابتة فلم يكن ممكناً أن يعمل أبداً."],
-["v3 watchlist layer: face, re-ID and gait matching that first checks whether the camera's pixels can support each method. It won't ship until its false-accept rate is measured.","<b>طبقة قائمة المراقبة في v3:</b> مطابقة بالوجه وإعادة التعرّف وطريقة المشي، تتحقق أولاً إن كانت دقة الكاميرا تسمح بكل طريقة. لن تُطلق قبل قياس معدل القبول الخاطئ."],
 ["Detection pass","زمن تمريرة الاكتشاف"],["12.0–16.9 ms v2.0: 25.5–35.1 ms · TensorRT, RTX 3050 laptop","12.0–16.9 ms<small>v2.0: 25.5–35.1 ms · TensorRT، لابتوب RTX 3050</small>"],
 ["Crowd mode, 960 px","وضع الزحام، 960 px"],["+56 % people found at a distance, still faster than v2.0 at 640 px","+56 %<small>أشخاص أكثر على مسافة، وأسرع من v2.0 عند 640 px</small>"],
 ["First useful frame","أول إطار مفيد"],["0.6 s v1: 10.4 s","0.6 ث<small>v1: 10.4 ث</small>"],
@@ -1074,7 +1176,7 @@ footer{padding-block:28px 44px;font-size:13px;color:var(--ink-3);display:flex;ju
 ["Arduino sketches", "أكواد Arduino"],
 ["5compile with no warnings on Uno and Nano", "5<small>بتتعمل compile من غير أي warning على Uno وNano</small>"],
 ["Automated checks", "اختبارات آلية"],
-["111against a fake serial port", "111<small>على منفذ serial وهمي</small>"],
+["116against a fake serial port", "116<small>على منفذ serial وهمي</small>"],
 ["Voice test", "اختبار الصوت"],
 ["95–99%confidence on synthesized speech", "95–99%<small>نسبة ثقة على كلام مُولَّد بالكمبيوتر</small>"]
   ];
